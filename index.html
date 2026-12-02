@@ -7,27 +7,7 @@
 <meta name="description" content="Earth'n Vessel is a community pottery co-operative and gallery at 67 W Main St, Bay Shore, NY. Wheel throwing classes for beginners and intermediates, open studio, and handmade pottery.">
 <meta property="og:title" content="Earth'n Vessel Pottery Studio">
 <meta property="og:description" content="Pottery classes, open studio and a gallery of handmade pottery in downtown Bay Shore, NY.">
-<meta property="og:image" content="cover.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: a working-studio site. Real studio photos lead, kiln-log style labels (sessions, hours) in mono, content in a calm column with a contact rail. */
-:root{
-  --bg:#EDEFEB;          /* porcelain slip, cool */
-  --surface:#F7F8F5;
-  --ink:#231B17;         /* tenmoku body */
-  --muted:#5E5A55;
-  --line:#CFD3CC;
-  --accent:#4E7565;      /* celadon, deepened for contrast */
-  --accent-ink:#F4F7F4;
-  --rust:#A2492A;        /* iron red, used for small marks only */
-  --tile-shadow:rgba(35,27,23,.18);
-  --f-display:"Gloock", "Georgia", serif;
-  --f-body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem;
-  --radius:6px;
-}
+<meta pro
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#171412; --surface:#211D1A; --ink:#ECE7E0; --muted:#A9A199; --line:#3A3430;
@@ -645,54 +625,4 @@ footer{border-top:1px solid var(--line);padding-block:var(--s4)}
     const parse = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y, m-1, dd); };
     const fmt = d => d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
     const names = {"2027-01-04":"Winter","2027-03-20":"Spring","2027-06-12":"Summer","2027-09-07":"Fall"};
-    let current = null, next = null;
-    document.querySelectorAll(".season").forEach(el => {
-      const reg = parse(el.dataset.reg), start = parse(el.dataset.start), chip = el.querySelector(".chip");
-      const end = new Date(start); end.setDate(end.getDate()+70);
-      if (today >= end) { el.classList.add("past"); chip.textContent = "Session ended"; }
-      else if (today >= start) { chip.textContent = "In session"; }
-      else if (today >= reg) { el.classList.add("open"); chip.textContent = "Registration open"; if(!current) current = {name:names[el.dataset.start], start}; }
-      else { const d = Math.ceil((reg - today)/86400000); chip.textContent = d <= 30 ? `Opens in ${d} day${d===1?"":"s"}` : "Coming up"; if(!next) next = {name:names[el.dataset.start], reg, start}; }
-    });
-    const t = document.getElementById("nowTitle"), x = document.getElementById("nowText"), h = document.getElementById("homeNow");
-    if (current) {
-      t.textContent = `${current.name} 2027 registration is open`;
-      x.textContent = `${current.name} session starts ${fmt(current.start)}. Classes are capped at twelve, so call early.`;
-      if (h) { h.hidden = false; h.querySelector("span").textContent = `${current.name} 2027 registration is open · starts ${current.start.toLocaleDateString("en-US",{month:"short",day:"numeric"})}`; }
-    } else if (next) {
-      t.textContent = `${next.name} registration opens ${next.reg.toLocaleDateString("en-US",{month:"short",day:"numeric"})}`;
-      x.textContent = `${next.name} session starts ${fmt(next.start)}.`;
-    } else {
-      t.textContent = "Call for upcoming dates"; x.textContent = "Our next schedule will be posted soon.";
-    }
-  })();
-
-  // Contact form
-  const form = document.getElementById("contactForm"), done = document.getElementById("done");
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const name = form.name.value.trim(), email = form.email.value.trim(), msg = form.message.value.trim();
-    let ok = true;
-    const set = (id, m) => { document.getElementById(id).textContent = m; if(m) ok = false; };
-    set("e-name", name ? "" : "Add your name so we know who to reply to.");
-    set("e-email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Enter an email address like name@example.com.");
-    set("e-msg", msg ? "" : "Write a short message.");
-    if(!ok) return;
-    const topic = form.querySelector('input[name="topic"]:checked').value;
-    const phone = form.phone.value.trim();
-    document.getElementById("doneTitle").textContent = `Thanks, ${name.split(" ")[0]}.`;
-    document.getElementById("copyMsg").textContent = `Subject: ${topic}\nFrom: ${name} <${email}>${phone?"\nPhone: "+phone:""}\n\n${msg}`;
-    form.hidden = true; done.hidden = false;
-  });
-  document.getElementById("again").addEventListener("click", () => { form.reset(); form.message.value=""; form.name.value=""; form.email.value=""; done.hidden = true; form.hidden = false; });
-
-  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
-    const el = document.getElementById(b.dataset.copy), txt = el.textContent, orig = b.textContent;
-    const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; };
-    try { navigator.clipboard.writeText(txt).then(() => { b.textContent = "Copied"; }, fallback); } catch(e){ fallback(); }
-    setTimeout(() => b.textContent = orig, 1600);
-  }));
-})();
-</script>
-</body>
-</html>
+    let current 
