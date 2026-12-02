@@ -570,52 +570,6 @@ footer{border-top:1px solid var(--line);padding-block:var(--s4)}
       <a href="https://www.google.com/maps/search/?api=1&query=67+W+Main+St+Bay+Shore+NY+11706" target="_blank" rel="noopener">Get directions →</a>
       <div class="copy"><span class="label">Phone</span><code id="copyPhone">(631) 665-0060</code><button type="button" data-copy="copyPhone">Copy</button></div>
       <div class="copy"><span class="label">Email</span><code id="copyEmail2">earthnvesselpottery@gmail.com</code><button type="button" data-copy="copyEmail2">Copy</button></div>
-      <table class="hours" aria-label="Studio hours">
-        <tbody id="hoursBody"></tbody>
-      </table>
-      <div class="row">
-        <a href="https://facebook.com/earthnvesselpottery" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://instagram.com/earthnvesselpotterystudio" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </aside>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <div><b style="font-family:var(--f-display);font-weight:400;font-size:1.3rem">Earth'n Vessel Pottery Studio</b><span style="color:var(--muted)">A community pottery co-operative in downtown Bay Shore since 1999.</span></div>
-    <div><span class="label">Visit</span><span>67 W Main St<br>Bay Shore, NY 11706</span><span>(631) 665-0060</span></div>
-    <div><span class="label">Follow</span><a href="https://facebook.com/earthnvesselpottery" target="_blank" rel="noopener">Facebook</a><a href="https://instagram.com/earthnvesselpotterystudio" target="_blank" rel="noopener">Instagram</a></div>
-  </div>
-</footer>
-
-<script>
-(function(){
-  const pages = ["home","classes","schedule","studio","why","contact"];
-  const nav = document.getElementById("nav");
-  const menuBtn = document.getElementById("menuBtn");
-  function show(){
-    let id = (location.hash||"#home").slice(1);
-    if(!pages.includes(id)) id = "home";
-    pages.forEach(p => document.getElementById(p).hidden = (p!==id));
-    nav.querySelectorAll("a").forEach(a => { if(a.dataset.page===id) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
-    nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false");
-    window.scrollTo(0,0);
-  }
-  window.addEventListener("hashchange", show);
-  menuBtn.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(o)); });
-  show();
-
-  // Hours (confirm Saturday close time with the studio)
-  const hours = [["Sunday",null],["Monday",null],["Tuesday","11:00–6:00"],["Wednesday","11:00–6:00"],["Thursday","11:00–6:00"],["Friday","11:00–6:00"],["Saturday","11:00–5:00"]];
-  let dow = new Date().getDay();
-  try { const w = new Intl.DateTimeFormat("en-US",{weekday:"long",timeZone:"America/New_York"}).format(new Date()); dow = hours.findIndex(h=>h[0]===w); } catch(e){}
-  const order = [2,3,4,5,6,0,1];
-  document.getElementById("hoursBody").innerHTML = order.map(i => {
-    const [d,h] = hours[i];
-    return `<tr class="${i===dow?'today':''} ${h?'':'closed'}"><td>${d}${i===dow?' · today':''}</td><td>${h||'Closed'}</td></tr>`;
-  }).join("");
   const t = hours[dow];
   document.getElementById("todayHours").textContent = t && t[1] ? `Open ${t[1].replace(/:00/g,"")}` : "Closed today";
 
